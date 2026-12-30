@@ -58,7 +58,7 @@ namespace UnifiedWinForms
 
             Label subtitle = new Label
             {
-                Text = "Семь самостоятельных WinForms-инструментов в одном приложении",
+                Text = "Девять самостоятельных WinForms-инструментов в одном приложении",
                 Dock = DockStyle.Fill,
                 ForeColor = Color.Gainsboro,
                 Font = SystemFonts.MessageBoxFont,
@@ -86,6 +86,10 @@ namespace UnifiedWinForms
                 delegate { return new LeastSquaresWinForms.MainForm(); });
             AddProgramTab("Повторение", "Расчёт объёмов и работа с данными студентов",
                 delegate { return new Repetition.MainForm(); });
+            AddProgramTab("СЛАУ", "Решение систем A · X + B = 0 методами Гаусса, Жордана — Гаусса и Крамера",
+                delegate { return new LinearSystemsWinFormsMono.MainForm(); });
+            AddProgramTab("Покоординатный спуск", "Поиск минимума функции двух переменных с визуализацией пути итераций",
+                delegate { return new CoordinateDescentWinFormsMono.MainForm(); });
         }
 
         private void AddProgramTab(string caption, string description, Func<Form> createForm)

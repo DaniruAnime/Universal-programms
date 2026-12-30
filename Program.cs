@@ -16,6 +16,8 @@ namespace UnifiedWinForms
                 failures += DefiniteIntegralCalculator.SelfTests.Run();
                 failures += FunctionAnalyzerMono.SelfTests.Run();
                 failures += LeastSquaresWinForms.SelfTests.Run();
+                failures += LinearSystemsWinFormsMono.SelfTests.Run();
+                failures += CoordinateDescentWinFormsMono.SelfTests.Run();
                 return failures == 0 ? 0 : 1;
             }
 
