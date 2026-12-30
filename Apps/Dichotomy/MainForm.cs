@@ -104,9 +104,25 @@ namespace Dihotomia {
       root.Controls.Add(resultGroup, 0, 1);
       root.Controls.Add(graphGroup, 0, 2);
 
-      this.Controls.Add(root);
-      this.Controls.Add(menu);
-      menu.BringToFront();
+      TableLayoutPanel shell = new TableLayoutPanel {
+        Dock = DockStyle.Fill,
+        ColumnCount = 1,
+        RowCount = 2,
+        Margin = Padding.Empty,
+        Padding = Padding.Empty,
+      };
+      shell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100.0F));
+      shell.RowStyles.Add(new RowStyle(SizeType.Absolute, 28.0F));
+      shell.RowStyles.Add(new RowStyle(SizeType.Percent, 100.0F));
+
+      menu.Dock = DockStyle.Fill;
+      menu.AutoSize = false;
+      menu.Height = 28;
+      root.Dock = DockStyle.Fill;
+      shell.Controls.Add(menu, 0, 0);
+      shell.Controls.Add(root, 0, 1);
+
+      this.Controls.Add(shell);
 
       this.ActiveControl = this.aTextBox;
     }

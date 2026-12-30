@@ -40,13 +40,33 @@ namespace Sorter {
       Height = 850;
       MinimumSize = new Size(1050, 700);
 
-      BuildMenu();
-      BuildLayout();
+      MenuStrip menu = BuildMenu();
+      Control content = BuildLayout();
+
+      TableLayoutPanel shell = new TableLayoutPanel();
+      shell.Dock = DockStyle.Fill;
+      shell.Margin = Padding.Empty;
+      shell.Padding = Padding.Empty;
+      shell.ColumnCount = 1;
+      shell.RowCount = 2;
+      shell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+      shell.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
+      shell.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+      menu.Dock = DockStyle.Fill;
+      menu.AutoSize = false;
+      menu.Height = 28;
+      content.Dock = DockStyle.Fill;
+      shell.Controls.Add(menu, 0, 0);
+      shell.Controls.Add(content, 0, 1);
+
+      MainMenuStrip = menu;
+      Controls.Add(shell);
       FormClosing += OnFormClosing;
       FillSampleData();
     }
 
-    private void BuildMenu() {
+    private MenuStrip BuildMenu() {
       MenuStrip menu = new MenuStrip();
 
       ToolStripMenuItem file = new ToolStripMenuItem("Файл");
@@ -94,11 +114,10 @@ namespace Sorter {
       menu.Items.Add(data);
       menu.Items.Add(sort);
       menu.Items.Add(help);
-      MainMenuStrip = menu;
-      Controls.Add(menu);
+      return menu;
     }
 
-    private void BuildLayout() {
+    private Control BuildLayout() {
       TableLayoutPanel root = new TableLayoutPanel();
       root.Dock = DockStyle.Fill;
       root.Padding = new Padding(8);
@@ -109,7 +128,7 @@ namespace Sorter {
 
       root.Controls.Add(BuildOptionsPanel(), 0, 0);
       root.Controls.Add(BuildContentPanel(), 1, 0);
-      Controls.Add(root);
+      return root;
     }
 
     private Control BuildOptionsPanel() {
