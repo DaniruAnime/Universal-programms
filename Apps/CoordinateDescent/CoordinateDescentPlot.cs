@@ -29,7 +29,7 @@ namespace CoordinateDescentWinFormsMono
             BackColor = Color.White;
             ForeColor = Color.FromArgb(35, 40, 45);
             Font = new Font("Segoe UI", 8.5F);
-            MinimumSize = new Size(420, 260);
+            MinimumSize = new Size(420, 200);
         }
 
         public void SetView(Func<double, double, double> objective, double minX, double maxX,
