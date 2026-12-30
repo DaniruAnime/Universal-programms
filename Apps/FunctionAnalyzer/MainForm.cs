@@ -35,9 +35,9 @@ namespace FunctionAnalyzerMono
         private TabPage CreateExtremumPage()
         {
             TabPage page = new TabPage("Поиск экстремума");
-            Panel top = MakeTopPanel();
-            FlowLayoutPanel line1 = MakeLine(8);
-            FlowLayoutPanel line2 = MakeLine(49);
+            TableLayoutPanel top = MakeTopPanel(true);
+            FlowLayoutPanel line1 = MakeLine();
+            FlowLayoutPanel line2 = MakeLine();
             extremeFormula = AddInput(line1, "f(x)", "(x - 2)^2", 285);
             extremeA = AddInput(line1, "a", "0", 80);
             extremeB = AddInput(line1, "b", "5", 80);
@@ -56,11 +56,12 @@ namespace FunctionAnalyzerMono
                 Text = "Метод подходит, когда на выбранном участке графика только одна вершина или впадина." +
                     Environment.NewLine +
                     "Если их несколько, программа может найти не самую высокую или низкую точку.",
-                Left = 10, Top = 101, Width = 1040, Height = 44, ForeColor = Color.DarkGoldenrod
+                Dock = DockStyle.Fill, ForeColor = Color.DarkGoldenrod, AutoEllipsis = true,
+                TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(5, 2, 5, 2)
             };
-            top.Controls.Add(line1);
-            top.Controls.Add(line2);
-            top.Controls.Add(warn);
+            top.Controls.Add(line1, 0, 0);
+            top.Controls.Add(line2, 0, 1);
+            top.Controls.Add(warn, 0, 2);
 
             extremeTable = MakeTable(new string[] { "№", "a", "b", "x₁", "x₂", "f(x₁)", "f(x₂)", "Длина" });
             extremePlot = new PlotPanel { Dock = DockStyle.Fill };
@@ -75,10 +76,9 @@ namespace FunctionAnalyzerMono
         private TabPage CreateRootPage()
         {
             TabPage page = new TabPage("Поиск корня");
-            Panel top = MakeTopPanel();
-            top.Height = 100;
-            FlowLayoutPanel line1 = MakeLine(8);
-            FlowLayoutPanel line2 = MakeLine(49);
+            TableLayoutPanel top = MakeTopPanel(false);
+            FlowLayoutPanel line1 = MakeLine();
+            FlowLayoutPanel line2 = MakeLine();
             rootFormula = AddInput(line1, "f(x)", "x^2 - 2", 295);
             rootA = AddInput(line1, "a", "1", 80);
             rootB = AddInput(line1, "b", "2", 80);
@@ -86,8 +86,8 @@ namespace FunctionAnalyzerMono
             rootEpsilonF = AddInput(line1, "Точность εf", "0.000000001", 125);
             line2.Controls.Add(MakeButton("Найти корень", FindRoot));
             line2.Controls.Add(MakeButton("Очистить результаты", ClearRoot));
-            top.Controls.Add(line1);
-            top.Controls.Add(line2);
+            top.Controls.Add(line1, 0, 0);
+            top.Controls.Add(line2, 0, 1);
 
             rootTable = MakeTable(new string[] { "№", "a", "b", "c", "f(a)", "f(b)", "f(c)", "Длина" });
             rootPlot = new PlotPanel { Dock = DockStyle.Fill };
@@ -99,16 +99,38 @@ namespace FunctionAnalyzerMono
             return page;
         }
 
-        private static Panel MakeTopPanel()
+        private static TableLayoutPanel MakeTopPanel(bool includeHint)
         {
-            return new Panel { Dock = DockStyle.Top, Height = 150, BackColor = Color.WhiteSmoke };
+            TableLayoutPanel panel = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                Height = includeHint ? 150 : 100,
+                ColumnCount = 1,
+                RowCount = includeHint ? 3 : 2,
+                BackColor = Color.White,
+                Padding = new Padding(6, 4, 6, 4),
+                Margin = Padding.Empty
+            };
+            panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            panel.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            panel.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            if (includeHint)
+                panel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            return panel;
         }
 
-        private static FlowLayoutPanel MakeLine(int top)
+        private static FlowLayoutPanel MakeLine()
         {
-            return new FlowLayoutPanel { Left = 5, Top = top, Width = 1090, Height = 42,
-                Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top,
-                WrapContents = false, AutoScroll = true };
+            return new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                Height = 42,
+                WrapContents = false,
+                AutoScroll = true,
+                FlowDirection = FlowDirection.LeftToRight,
+                Padding = new Padding(2, 1, 2, 1),
+                Margin = Padding.Empty
+            };
         }
 
         private static TextBox AddInput(FlowLayoutPanel line, string label, string initial, int width)
@@ -175,7 +197,7 @@ namespace FunctionAnalyzerMono
         {
             return new Label { Dock = DockStyle.Bottom, Height = 83, Text = message,
                 Padding = new Padding(12, 9, 10, 7), BackColor = Color.FromArgb(243, 247, 251),
-                BorderStyle = BorderStyle.FixedSingle, AutoEllipsis = false };
+                BorderStyle = BorderStyle.FixedSingle, AutoEllipsis = true };
         }
 
         private void FindExtremum(object sender, EventArgs e)

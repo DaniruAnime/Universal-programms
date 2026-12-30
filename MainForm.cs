@@ -17,7 +17,7 @@ namespace UnifiedWinForms
             ClientSize = new Size(1440, 900);
             MinimumSize = new Size(1160, 830);
             Font = SystemFonts.MessageBoxFont;
-            BackColor = SystemColors.Control;
+            BackColor = Color.White;
 
             embeddedForms = new List<Form>();
             programTabs = new TabControl
@@ -42,7 +42,7 @@ namespace UnifiedWinForms
             Panel header = new Panel
             {
                 Dock = DockStyle.Fill,
-                BackColor = Color.FromArgb(38, 48, 64),
+                BackColor = Color.White,
                 Padding = new Padding(20, 10, 20, 8)
             };
 
@@ -51,7 +51,7 @@ namespace UnifiedWinForms
                 Text = "Сборник вычислительных программ",
                 Dock = DockStyle.Top,
                 Height = 30,
-                ForeColor = Color.White,
+                ForeColor = Color.FromArgb(38, 48, 64),
                 Font = new Font(SystemFonts.MessageBoxFont.FontFamily, 15F, FontStyle.Bold),
                 TextAlign = ContentAlignment.MiddleLeft
             };
@@ -60,7 +60,7 @@ namespace UnifiedWinForms
             {
                 Text = "Девять самостоятельных WinForms-инструментов в одном приложении",
                 Dock = DockStyle.Fill,
-                ForeColor = Color.Gainsboro,
+                ForeColor = Color.FromArgb(105, 111, 117),
                 Font = SystemFonts.MessageBoxFont,
                 TextAlign = ContentAlignment.MiddleLeft
             };
@@ -90,6 +90,9 @@ namespace UnifiedWinForms
                 delegate { return new LinearSystemsWinFormsMono.MainForm(); });
             AddProgramTab("Покоординатный спуск", "Поиск минимума функции двух переменных с визуализацией пути итераций",
                 delegate { return new CoordinateDescentWinFormsMono.MainForm(); });
+
+            // Apply one consistent light theme to the host window and every embedded application.
+            UiTheme.Apply(this);
         }
 
         private void AddProgramTab(string caption, string description, Func<Form> createForm)
